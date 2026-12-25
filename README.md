@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/icon.png" width="96" alt="Pickoo app icon: a decision wheel with a happy face">
-</p>
+<img width="653" height="282" alt="Screenshot 2026-12-26 at 00 08 08" src="https://github.com/user-attachments/assets/85dad13f-fb6a-463a-be28-207ce2742f2b" />
 
 # Pickoo
 
