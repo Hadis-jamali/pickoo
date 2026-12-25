@@ -1,8 +1,16 @@
+<p align="center">
+  <img src="assets/icon.png" width="96" alt="Pickoo app icon: a decision wheel with a happy face">
+</p>
+
 # Pickoo
 
-A small offline app for tiny decisions. Add 2 to 6 options, let Pickoo pick one, then check how you feel about it.
+Can't decide? Add 2 to 6 options and Pickoo picks one. Then it asks: **are you secretly disappointed?**
 
-Built with Expo, React Native and TypeScript.
+That gut check is what makes it special. A random pick is easy, but how you feel about it shows what you really wanted. *You knew it! 😄*
+
+Your last 3 decisions are saved on your phone, so you can pick again with one tap.
+
+Small, offline and private: no account, no ads, no tracking. Built with React Native, Expo and TypeScript.
 
 ## Run it
 
@@ -11,20 +19,4 @@ npm install
 npm start
 ```
 
-Press `i` for the iOS simulator or `a` for the Android emulator.
-
-## Check it
-
-```sh
-npm run check
-```
-
-Runs the tests, the linter and the type checker. Tests live in a `__tests__` folder beside the code they cover, in `*.spec.ts` and `*.spec.tsx` files.
-
-## Find your way around
-
-- `App.tsx` shows the screen for the current step.
-- `src/flow.ts` holds the steps and the rules for moving between them, as a pure reducer.
-- `src/decide.ts` and `src/rules.ts` hold the option logic and limits.
-- `src/screens/` has one file per screen, built from the shared parts in `src/components/`.
-- `src/theme.ts` holds every colour and text style.
+`npm run check` runs the tests, linter and type checker.

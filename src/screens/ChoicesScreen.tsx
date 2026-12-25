@@ -3,9 +3,11 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { Heading } from '../components/Heading';
 import { OptionRow } from '../components/OptionRow';
+import { RecentDecisions } from '../components/RecentDecisions';
 import { Screen } from '../components/Screen';
 import { Tappable } from '../components/Tappable';
 import { cleanOptions, findRepeats } from '../decide';
+import { addRecent, loadRecent, saveRecent } from '../recent';
 import { MAX_OPTIONS, MIN_OPTIONS } from '../rules';
 import { colors, MAX_CONTROL_SCALE, textStyle } from '../theme';
 
@@ -21,8 +23,11 @@ export function ChoicesScreen({ options, onChange, onBack, onDecide }: Props) {
   const repeats = findRepeats(options);
 
   // Inputs are uncontrolled so React doesn't write text back while the user types.
-  // Bumping this remounts them after one is cleared or removed.
+  // Bumping this remounts them when their text changes in another way.
   const [version, setVersion] = useState(0);
+
+  const [recent, setRecent] = useState(loadRecent);
+  const untouched = options.every((option) => option === '');
 
   const setOption = (index: number, text: string) =>
     onChange(options.map((option, i) => (i === index ? text : option)));
@@ -36,6 +41,21 @@ export function ChoicesScreen({ options, onChange, onBack, onDecide }: Props) {
     setVersion(version + 1);
   };
 
+  const reuse = (decision: string[]) => {
+    onChange(decision);
+    setVersion(version + 1);
+  };
+
+  const clearRecent = () => {
+    saveRecent([]);
+    setRecent([]);
+  };
+
+  const decide = () => {
+    saveRecent(addRecent(recent, ready));
+    onDecide(ready);
+  };
+
   return (
     <Screen
       onBack={onBack}
@@ -43,7 +63,7 @@ export function ChoicesScreen({ options, onChange, onBack, onDecide }: Props) {
         <Button
           label="Decide for me"
           disabled={ready.length < MIN_OPTIONS || repeats.length > 0}
-          onPress={() => onDecide(ready)}
+          onPress={decide}
         />
       }
     >
@@ -75,6 +95,9 @@ export function ChoicesScreen({ options, onChange, onBack, onDecide }: Props) {
           </Tappable>
         )}
       </View>
+      {untouched && recent.length > 0 && (
+        <RecentDecisions decisions={recent} onSelect={reuse} onClear={clearRecent} />
+      )}
     </Screen>
   );
 }

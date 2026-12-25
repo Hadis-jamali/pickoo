@@ -16,6 +16,12 @@ export function findRepeats(options: string[]): number[] {
   return keys.flatMap((key, index) => (key && keys.indexOf(key) < index ? [index] : []));
 }
 
+// The order doesn't matter: "Pizza or Sushi" is the same decision as "Sushi or Pizza".
+export function sameDecision(a: string[], b: string[]): boolean {
+  const key = (options: string[]) => options.map(optionKey).sort().join('\n');
+  return key(a) === key(b);
+}
+
 export function pickOne(options: string[], random = Math.random): string {
   return options[Math.floor(random() * options.length)];
 }

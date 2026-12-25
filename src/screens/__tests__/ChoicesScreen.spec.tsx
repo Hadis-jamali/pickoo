@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { loadRecent, saveRecent } from '../../recent';
 import { ChoicesScreen } from '../ChoicesScreen';
 
 const onChange = jest.fn();
@@ -12,7 +13,10 @@ const renderOptions = (options: string[]) =>
 const decideButton = () => screen.getByRole('button', { name: 'Decide for me' });
 
 describe('ChoicesScreen', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    saveRecent([]);
+  });
 
   it.each([
     ['there are too few options', ['Pizza', ' ']],
@@ -47,5 +51,45 @@ describe('ChoicesScreen', () => {
     await renderOptions(['a', 'b']);
     await fireEvent.press(screen.getByRole('button', { name: 'Clear option 2' }));
     expect(onChange).toHaveBeenLastCalledWith(['a', '']);
+  });
+
+  describe('recent decisions', () => {
+    const recentButton = () => screen.queryByRole('button', { name: 'Pizza or Sushi' });
+
+    it('remembers a decision', async () => {
+      await renderOptions(['Pizza', 'Sushi']);
+      await fireEvent.press(decideButton());
+      expect(loadRecent()).toEqual([['Pizza', 'Sushi']]);
+    });
+
+    it('fills in a recent decision', async () => {
+      saveRecent([['Pizza', 'Sushi']]);
+      await renderOptions(['', '']);
+      await fireEvent.press(screen.getByRole('button', { name: 'Pizza or Sushi' }));
+      expect(onChange).toHaveBeenCalledWith(['Pizza', 'Sushi']);
+    });
+
+    it('is only shown while every option is empty', async () => {
+      saveRecent([['Pizza', 'Sushi']]);
+      await renderOptions(['', '']);
+      expect(recentButton()).toBeOnTheScreen();
+      await screen.unmount();
+
+      await renderOptions(['P', '']);
+      expect(recentButton()).toBeNull();
+    });
+
+    it('is hidden from new users', async () => {
+      await renderOptions(['', '']);
+      expect(screen.queryByText('Recent')).toBeNull();
+    });
+
+    it('can be cleared', async () => {
+      saveRecent([['Pizza', 'Sushi']]);
+      await renderOptions(['', '']);
+      await fireEvent.press(screen.getByRole('button', { name: 'Clear recent' }));
+      expect(recentButton()).toBeNull();
+      expect(loadRecent()).toEqual([]);
+    });
   });
 });

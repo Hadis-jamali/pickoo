@@ -24,5 +24,10 @@ describe('App', () => {
 
     await press('Done');
     expect(screen.getByRole('header', { name: 'Pickoo' })).toBeOnTheScreen();
+
+    await press('Pick for me');
+    await press('Pizza or Sushi');
+    expect(screen.getByLabelText('Option 1')).toHaveProp('defaultValue', 'Pizza');
+    expect(screen.getByLabelText('Option 2')).toHaveProp('defaultValue', 'Sushi');
   });
 });
