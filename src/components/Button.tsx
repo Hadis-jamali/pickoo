@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, MAX_CONTROL_SCALE, pressedStyle, textStyle } from '../theme';
+import { StyleSheet, Text } from 'react-native';
+import { colors, MAX_CONTROL_SCALE, textStyle } from '../theme';
+import { Tappable } from './Tappable';
 
 type Props = {
   label: string;
@@ -11,17 +12,11 @@ type Props = {
 export function Button({ label, onPress, variant = 'primary', disabled = false }: Props) {
   const primary = variant === 'primary';
   return (
-    <Pressable
+    <Tappable
+      label={label}
       onPress={onPress}
       disabled={disabled}
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      style={({ pressed }) => [
-        styles.button,
-        primary && styles.primary,
-        pressed && pressedStyle,
-        disabled && styles.disabled,
-      ]}
+      style={[styles.button, primary && styles.primary, disabled && styles.disabled]}
     >
       <Text
         style={[styles.label, primary && styles.primaryLabel]}
@@ -29,7 +24,7 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
       >
         {label}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

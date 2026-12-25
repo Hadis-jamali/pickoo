@@ -6,7 +6,7 @@ export type FlowState =
   | { step: 'choices'; options: string[] }
   | { step: 'reveal'; options: string[]; picked: string }
   | { step: 'gutCheck'; options: string[]; picked: string }
-  | { step: 'finalReveal'; options: string[]; picked: string };
+  | { step: 'finalReveal'; options: string[]; picked: string; rejected: string };
 
 type FlowAction =
   | { type: 'start' }
@@ -35,7 +35,12 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       if (state.step !== 'gutCheck') return state;
       const alternatives = otherOptions(state.options, state.picked);
       if (!alternatives.includes(action.choice)) return state;
-      return { step: 'finalReveal', options: state.options, picked: action.choice };
+      return {
+        step: 'finalReveal',
+        options: state.options,
+        picked: action.choice,
+        rejected: state.picked,
+      };
     }
     case 'home':
       return initialState;

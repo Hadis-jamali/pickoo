@@ -8,6 +8,7 @@ type Props = {
   children: ReactNode;
   footer?: ReactNode;
   onBack?: () => void;
+  headerRight?: ReactNode;
   centered?: boolean;
   backgroundColor?: string;
 };
@@ -16,6 +17,7 @@ export function Screen({
   children,
   footer,
   onBack,
+  headerRight,
   centered = false,
   backgroundColor = colors.background,
 }: Props) {
@@ -26,6 +28,7 @@ export function Screen({
           {onBack && (
             <IconButton icon="back" size={26} color={colors.ink} label="Back" onPress={onBack} />
           )}
+          <View style={styles.headerRight}>{headerRight}</View>
         </View>
         <ScrollView
           contentContainerStyle={[styles.column, styles.content, centered && styles.centered]}
@@ -42,8 +45,9 @@ export function Screen({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  // Lines the arrow up with the text below it.
-  header: { height: 48, paddingLeft: SCREEN_PADDING - 13 },
+  // Lines the icons up with the text below them.
+  header: { height: 48, flexDirection: 'row', paddingHorizontal: SCREEN_PADDING - 13 },
+  headerRight: { marginLeft: 'auto' },
   column: {
     width: '100%',
     maxWidth: MAX_CONTENT_WIDTH,

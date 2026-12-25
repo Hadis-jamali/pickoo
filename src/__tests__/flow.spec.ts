@@ -24,6 +24,7 @@ describe('flowReducer', () => {
       step: 'finalReveal',
       options,
       picked: choice,
+      rejected: 'b',
     });
   });
 
