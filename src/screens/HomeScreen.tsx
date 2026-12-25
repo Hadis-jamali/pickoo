@@ -1,8 +1,9 @@
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { APP_NAME } from '../brand';
 import { Button } from '../components/Button';
 import { Screen } from '../components/Screen';
 import { Wheel } from '../components/Wheel';
-import { colors, displayStyle, MAX_DISPLAY_SCALE, textStyle } from '../theme';
+import { bubbleTail, colors, displayStyle, MAX_DISPLAY_SCALE, textStyle } from '../theme';
 import { useContentWidth } from '../useContentWidth';
 
 // Room for everything except the wheel, so the whole screen fits on small phones.
@@ -40,7 +41,7 @@ export function HomeScreen({ onStart }: { onStart: () => void }) {
           accessibilityRole="header"
           maxFontSizeMultiplier={MAX_DISPLAY_SCALE}
         >
-          Pickoo
+          {APP_NAME}
         </Text>
         <Text style={styles.tagline}>Make the tiny choice.</Text>
       </View>
@@ -50,16 +51,7 @@ export function HomeScreen({ onStart }: { onStart: () => void }) {
 
 const styles = StyleSheet.create({
   bubble: { paddingVertical: 20, borderRadius: 30, backgroundColor: colors.white },
-  tail: {
-    position: 'absolute',
-    bottom: -TAIL_SIZE / 3,
-    alignSelf: 'center',
-    width: TAIL_SIZE,
-    height: TAIL_SIZE,
-    borderRadius: 4,
-    backgroundColor: colors.white,
-    transform: [{ rotate: '45deg' }],
-  },
+  tail: { ...bubbleTail(TAIL_SIZE), bottom: -TAIL_SIZE / 3, alignSelf: 'center' },
   speech: { ...displayStyle(30), textAlign: 'center' },
   wheel: { alignSelf: 'center' },
   intro: { alignItems: 'center', gap: 6 },

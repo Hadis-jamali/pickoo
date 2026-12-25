@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { Heading } from '../components/Heading';
 import { OptionRow } from '../components/OptionRow';
 import { Screen } from '../components/Screen';
+import { Tappable } from '../components/Tappable';
 import { cleanOptions, findRepeats } from '../decide';
 import { MAX_OPTIONS, MIN_OPTIONS } from '../rules';
-import { colors, MAX_CONTROL_SCALE, pressedStyle, textStyle } from '../theme';
+import { colors, MAX_CONTROL_SCALE, textStyle } from '../theme';
 
 type Props = {
   options: string[];
@@ -63,16 +64,15 @@ export function ChoicesScreen({ options, onChange, onBack, onDecide }: Props) {
           />
         ))}
         {options.length < MAX_OPTIONS && (
-          <Pressable
-            style={({ pressed }) => [styles.add, pressed && pressedStyle]}
+          <Tappable
+            label="Add option"
             onPress={() => onChange([...options, ''])}
-            accessibilityRole="button"
-            accessibilityLabel="Add option"
+            style={styles.add}
           >
             <Text style={styles.addLabel} maxFontSizeMultiplier={MAX_CONTROL_SCALE}>
               + Add option
             </Text>
-          </Pressable>
+          </Tappable>
         )}
       </View>
     </Screen>

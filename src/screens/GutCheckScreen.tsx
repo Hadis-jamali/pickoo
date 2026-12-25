@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Heading } from '../components/Heading';
 import { Icon, type IconName } from '../components/Icon';
 import { Screen } from '../components/Screen';
-import { colors, displayStyle, MAX_DISPLAY_SCALE, pressedStyle } from '../theme';
+import { Tappable } from '../components/Tappable';
+import { colors, displayStyle, MAX_DISPLAY_SCALE } from '../theme';
 
 type AnswerProps = {
   label: string;
@@ -14,17 +15,12 @@ type AnswerProps = {
 
 function Answer({ label, icon, iconColor, backgroundColor, onPress }: AnswerProps) {
   return (
-    <Pressable
-      style={({ pressed }) => [styles.answer, { backgroundColor }, pressed && pressedStyle]}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-    >
+    <Tappable label={label} onPress={onPress} style={[styles.answer, { backgroundColor }]}>
       <Icon name={icon} size={64} color={iconColor} />
       <Text style={styles.label} maxFontSizeMultiplier={MAX_DISPLAY_SCALE}>
         {label}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

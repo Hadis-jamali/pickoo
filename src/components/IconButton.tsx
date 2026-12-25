@@ -1,7 +1,7 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { hiddenFromScreenReaders } from '../accessibility';
-import { pressedStyle } from '../theme';
 import { Icon, type IconName } from './Icon';
+import { Tappable } from './Tappable';
 
 type Props = {
   icon: IconName;
@@ -15,16 +15,15 @@ type Props = {
 
 export function IconButton({ icon, size, color, label, onPress, hidden = false }: Props) {
   return (
-    <Pressable
-      style={({ pressed }) => [styles.button, pressed && pressedStyle, hidden && styles.hidden]}
-      disabled={hidden}
+    <Tappable
+      label={label}
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
+      disabled={hidden}
+      style={[styles.button, hidden && styles.hidden]}
       {...(hidden && hiddenFromScreenReaders)}
     >
       <Icon name={icon} size={size} color={color} />
-    </Pressable>
+    </Tappable>
   );
 }
 
