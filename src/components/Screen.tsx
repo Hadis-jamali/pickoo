@@ -30,6 +30,7 @@ export function Screen({
         <ScrollView
           contentContainerStyle={[styles.column, styles.content, centered && styles.centered]}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
         >
           {children}
         </ScrollView>

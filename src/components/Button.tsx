@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, pressedStyle, textStyle } from '../theme';
+import { colors, MAX_CONTROL_SCALE, pressedStyle, textStyle } from '../theme';
 
 type Props = {
   label: string;
@@ -23,7 +23,12 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
         disabled && styles.disabled,
       ]}
     >
-      <Text style={[styles.label, primary && styles.primaryLabel]}>{label}</Text>
+      <Text
+        style={[styles.label, primary && styles.primaryLabel]}
+        maxFontSizeMultiplier={MAX_CONTROL_SCALE}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }

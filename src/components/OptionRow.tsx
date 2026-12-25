@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { MAX_OPTION_LENGTH } from '../rules';
-import { colors, textStyle } from '../theme';
+import { colors, MAX_CONTROL_SCALE, textStyle } from '../theme';
 import { IconButton } from './IconButton';
 
 const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'];
@@ -17,13 +17,15 @@ type Props = {
 
 export function OptionRow({ index, option, repeated, clearable, onChange, onClear }: Props) {
   const [focused, setFocused] = useState(false);
+  // React Native writes a changed defaultValue into the input, which drops letters while typing.
+  const [initialOption] = useState(option);
 
   return (
     <View>
       <View style={[styles.row, focused && styles.rowFocused, repeated && styles.rowError]}>
         <TextInput
           style={styles.input}
-          defaultValue={option}
+          defaultValue={initialOption}
           onChangeText={onChange}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -31,6 +33,8 @@ export function OptionRow({ index, option, repeated, clearable, onChange, onClea
           placeholderTextColor={colors.muted}
           selectionColor={colors.green}
           maxLength={MAX_OPTION_LENGTH}
+          autoCorrect={false}
+          maxFontSizeMultiplier={MAX_CONTROL_SCALE}
           returnKeyType="done"
           accessibilityLabel={`Option ${index + 1}`}
         />
@@ -57,13 +61,12 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 68,
     borderBottomWidth: 2,
     borderBottomColor: colors.line,
   },
   rowFocused: { borderBottomColor: colors.green },
   rowError: { borderBottomColor: colors.error },
   // No custom font or weight: on iOS it can make typing drop letters (facebook/react-native#58904).
-  input: { flex: 1, paddingVertical: 12, fontSize: 26, color: colors.ink },
+  input: { flex: 1, minHeight: 66, paddingVertical: 12, fontSize: 26, color: colors.ink },
   error: { ...textStyle(14, '600', colors.error), paddingTop: 6 },
 });

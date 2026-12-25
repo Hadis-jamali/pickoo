@@ -21,6 +21,12 @@ describe('OptionRow', () => {
     expect(props.onClear).toHaveBeenCalledTimes(1);
   });
 
+  it('does not write text back into the input while typing', async () => {
+    const { rerender } = await render(<OptionRow {...props} option="" />);
+    await rerender(<OptionRow {...props} option="P" />);
+    expect(screen.getByLabelText('Option 1')).toHaveProp('defaultValue', '');
+  });
+
   it('warns only when the option is repeated', async () => {
     const { rerender } = await render(<OptionRow {...props} />);
     expect(screen.queryByText('You already added this one.')).toBeNull();

@@ -23,6 +23,10 @@ export const wheelColors = {
 export const SCREEN_PADDING = 28;
 export const MAX_CONTENT_WIDTH = 480;
 
+// Limits for the system text size, so large text doesn't split words or fill the screen.
+export const MAX_DISPLAY_SCALE = 1.3;
+export const MAX_CONTROL_SCALE = 1.6;
+
 export const textStyle = (
   fontSize: number,
   fontWeight: TextStyle['fontWeight'] = '700',
