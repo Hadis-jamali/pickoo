@@ -1,20 +1,49 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ChoicesScreen } from './src/screens/ChoicesScreen';
+import { GutCheckScreen } from './src/screens/GutCheckScreen';
+import { HomeScreen } from './src/screens/HomeScreen';
+import { RevealScreen } from './src/screens/RevealScreen';
+import { useDecisionFlow } from './src/useDecisionFlow';
+
+function CurrentScreen() {
+  const { state, start, goHome, editOptions, decide, showGutCheck, showAlternatives } = useDecisionFlow();
+
+  switch (state.step) {
+    case 'home':
+      return <HomeScreen onStart={start} />;
+    case 'choices':
+      return (
+        <ChoicesScreen options={state.options} onChange={editOptions} onBack={goHome} onDecide={decide} />
+      );
+    case 'reveal':
+      return (
+        <RevealScreen
+          options={state.options}
+          picked={state.picked}
+          onDone={goHome}
+          onUnsure={showGutCheck}
+        />
+      );
+    case 'gutCheck':
+      return <GutCheckScreen onGood={goHome} onDisappointed={showAlternatives} />;
+    case 'finalReveal':
+      return (
+        <RevealScreen
+          options={state.options}
+          picked={state.picked}
+          onDone={goHome}
+          showKnewIt={state.options.length === 2}
+        />
+      );
+  }
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <StatusBar barStyle="dark-content" />
+      <CurrentScreen />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
