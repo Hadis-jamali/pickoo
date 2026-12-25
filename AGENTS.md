@@ -1,6 +1,6 @@
-# Pickle Me
+# Pickoo
 
-A small offline React Native app (Expo, TypeScript) that picks between two options.
+A small offline React Native app (Expo, TypeScript) that picks one of 2 to 6 options.
 
 ## Keep it light
 
@@ -12,4 +12,4 @@ A small offline React Native app (Expo, TypeScript) that picks between two optio
 - Check the docs for the Expo version in `package.json` before using an API: https://docs.expo.dev/llms.txt
 - Install packages with `npx expo install <package>` to get compatible versions.
 - Do not create or edit `ios/` or `android/` by hand; configure native settings in `app.json`.
-- Before finishing a change, run `npx tsc --noEmit` and `npx expo-doctor`.
+- Before finishing a change, run `npm run check` and `npx expo-doctor`.
