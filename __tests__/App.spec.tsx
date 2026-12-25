@@ -2,12 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import App from '../App';
 
-// Without a real device the provider never learns the screen size, so it would render nothing.
-jest.mock(
-  'react-native-safe-area-context',
-  () => jest.requireActual('react-native-safe-area-context/jest/mock').default,
-);
-
 const press = async (name: string) =>
   fireEvent.press(await screen.findByRole('button', { name }));
 
