@@ -17,25 +17,11 @@ function CurrentScreen() {
         <ChoicesScreen options={state.options} onChange={editOptions} onBack={goHome} onDecide={decide} />
       );
     case 'reveal':
-      return (
-        <RevealScreen
-          options={state.options}
-          picked={state.picked}
-          onDone={goHome}
-          onUnsure={showGutCheck}
-        />
-      );
+      return <RevealScreen result={state} onDone={goHome} onUnsure={showGutCheck} />;
     case 'gutCheck':
       return <GutCheckScreen onGood={goHome} onDisappointed={showAlternatives} />;
     case 'finalReveal':
-      return (
-        <RevealScreen
-          options={state.options}
-          picked={state.picked}
-          onDone={goHome}
-          showKnewIt={state.options.length === 2}
-        />
-      );
+      return <RevealScreen result={state} onDone={goHome} />;
   }
 }
 

@@ -33,4 +33,8 @@ describe('joinOptions', () => {
   ])('joins %j into a readable list', (options, expected) => {
     expect(joinOptions(options)).toBe(expected);
   });
+
+  it('can join with "or"', () => {
+    expect(joinOptions(['Pasta', 'Sushi', 'Tacos'], 'or')).toBe('Pasta, Sushi or Tacos');
+  });
 });

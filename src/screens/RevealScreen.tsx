@@ -1,31 +1,36 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, Modal, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { hiddenFromScreenReaders } from '../accessibility';
 import { Button } from '../components/Button';
 import { Confetti } from '../components/Confetti';
 import { Screen } from '../components/Screen';
-import { joinOptions, otherOptions } from '../decide';
+import { ShareButton } from '../components/ShareButton';
+import { joinOptions, knewIt, otherOptions, type Result } from '../decide';
 import { resultFontSize } from '../rules';
 import { colors, displayStyle, textStyle } from '../theme';
 import { useContentWidth } from '../useContentWidth';
 import { useShuffle } from '../useShuffle';
+import { SharePreview } from './SharePreview';
 
 type Props = {
-  options: string[];
-  picked: string;
+  result: Result;
   onDone: () => void;
   onUnsure?: () => void;
-  showKnewIt?: boolean;
 };
 
-export function RevealScreen({ options, picked, onDone, onUnsure, showKnewIt = false }: Props) {
+export function RevealScreen({ result, onDone, onUnsure }: Props) {
+  const { options, picked } = result;
+  const verdict = knewIt(result) ? 'You knew it!' : "It's settled.";
   const { name, revealed, reduceMotion } = useShuffle(options, picked);
   const [pop] = useState(() => new Animated.Value(0));
   const contentWidth = useContentWidth();
+  const [sharing, setSharing] = useState(false);
+  const closeShare = () => setSharing(false);
 
   useEffect(() => {
     if (!revealed) return;
-    AccessibilityInfo.announceForAccessibility(showKnewIt ? `${picked}. You knew it!` : picked);
+    AccessibilityInfo.announceForAccessibility(`${picked}. ${verdict}`);
     if (reduceMotion) {
       pop.setValue(1);
       return;
@@ -33,7 +38,7 @@ export function RevealScreen({ options, picked, onDone, onUnsure, showKnewIt = f
     const animation = Animated.spring(pop, { toValue: 1, friction: 4, useNativeDriver: true });
     animation.start();
     return () => animation.stop();
-  }, [revealed, reduceMotion, picked, pop, showKnewIt]);
+  }, [revealed, reduceMotion, picked, pop, verdict]);
 
   const nameScale = revealed ? pop.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) : 1;
   // Kept in the layout until the reveal so nothing jumps when it appears.
@@ -45,6 +50,13 @@ export function RevealScreen({ options, picked, onDone, onUnsure, showKnewIt = f
     <Screen
       centered
       backgroundColor={colors.tint}
+      headerRight={
+        revealed && (
+          <Animated.View style={[styles.share, { transform: [{ scale: pop }] }]}>
+            <ShareButton onPress={() => setSharing(true)} />
+          </Animated.View>
+        )
+      }
       footer={
         <View {...untilRevealed}>
           <Button label={onUnsure ? "Okay, let's do it" : 'Done'} onPress={onDone} />
@@ -53,7 +65,7 @@ export function RevealScreen({ options, picked, onDone, onUnsure, showKnewIt = f
       }
     >
       <View {...untilRevealed}>
-        <Text style={styles.verdict}>{showKnewIt ? 'You knew it!' : "It's settled."}</Text>
+        <Text style={styles.verdict}>{verdict}</Text>
       </View>
       <View style={styles.nameArea}>
         <Animated.Text
@@ -72,6 +84,11 @@ export function RevealScreen({ options, picked, onDone, onUnsure, showKnewIt = f
       <View {...untilRevealed}>
         <Text style={styles.others}>Picked over {joinOptions(otherOptions(options, picked))}</Text>
       </View>
+      <Modal visible={sharing} animationType="fade" onRequestClose={closeShare}>
+        <SafeAreaProvider>
+          <SharePreview result={result} onClose={closeShare} />
+        </SafeAreaProvider>
+      </Modal>
     </Screen>
   );
 }
@@ -82,4 +99,6 @@ const styles = StyleSheet.create({
   name: { transformOrigin: 'left center' },
   others: textStyle(18, '400', colors.muted),
   hidden: { opacity: 0 },
+  // Pops out of the share icon.
+  share: { transformOrigin: 'right center' },
 });

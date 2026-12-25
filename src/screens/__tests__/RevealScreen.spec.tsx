@@ -1,8 +1,10 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { RevealScreen } from '../RevealScreen';
 
-const props = { options: ['Pasta', 'Pizza', 'Sushi'], picked: 'Pizza', onDone: jest.fn() };
+const result = { options: ['Pasta', 'Pizza', 'Sushi'], picked: 'Pizza' };
+const disappointed = { options: ['Pasta', 'Pizza'], picked: 'Pizza', rejected: 'Pasta' };
+const props = { result, onDone: jest.fn() };
 
 const setReduceMotion = (enabled: boolean) =>
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(enabled);
@@ -36,8 +38,17 @@ describe('RevealScreen', () => {
     setReduceMotion(true);
     const { rerender } = await render(<RevealScreen {...props} onUnsure={jest.fn()} />);
     expect(await screen.findByRole('button', { name: 'Hmm, not sure' })).toBeOnTheScreen();
-    await rerender(<RevealScreen {...props} showKnewIt />);
+    await rerender(<RevealScreen {...props} result={disappointed} />);
     expect(screen.queryByRole('button', { name: 'Hmm, not sure' })).toBeNull();
     expect(screen.getByText('You knew it!')).toBeOnTheScreen();
+  });
+
+  it('opens and closes the share preview', async () => {
+    setReduceMotion(true);
+    await render(<RevealScreen {...props} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Share with a friend' }));
+    expect(screen.getByRole('button', { name: 'Send to a friend' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('button', { name: 'Send to a friend' })).toBeNull();
   });
 });
