@@ -1,5 +1,4 @@
 import Svg, { Path } from 'react-native-svg';
-import { hiddenFromScreenReaders } from '../accessibility';
 
 const paths = {
   again: 'M5 4V9H10M5.6 9A8 8 0 1 1 4.6 15',
@@ -16,7 +15,7 @@ type Props = { name: IconName; size: number; color: string };
 
 export function Icon({ name, size, color }: Props) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" {...hiddenFromScreenReaders}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden>
       <Path
         d={paths[name]}
         fill="none"

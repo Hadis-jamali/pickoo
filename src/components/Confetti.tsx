@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
-import { hiddenFromScreenReaders } from '../accessibility';
 import { colors, wheelColors } from '../theme';
 
 const pieceColors = [colors.green, wheelColors.clay, wheelColors.dot, colors.white];
@@ -27,7 +26,7 @@ export function Confetti() {
   }, [progress]);
 
   return (
-    <View style={styles.origin} pointerEvents="none" {...hiddenFromScreenReaders}>
+    <View style={styles.origin} pointerEvents="none" accessibilityElementsHidden>
       {pieces.map(({ x, y, spin, color }, index) => (
         <Animated.View
           key={index}

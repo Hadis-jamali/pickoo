@@ -1,22 +1,10 @@
-import { useEffect, useReducer } from 'react';
-import { BackHandler } from 'react-native';
+import { useReducer } from 'react';
 import { otherOptions, pickOne } from './decide';
 import { flowReducer, initialState } from './flow';
 
 // Randomness stays here so the reducer remains pure.
 export function useDecisionFlow() {
   const [state, dispatch] = useReducer(flowReducer, initialState);
-  const atHome = state.step === 'home';
-
-  // Android's back button returns home instead of closing the app mid-decision.
-  useEffect(() => {
-    if (atHome) return;
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      dispatch({ type: 'home' });
-      return true;
-    });
-    return () => subscription.remove();
-  }, [atHome]);
 
   return {
     state,

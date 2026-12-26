@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-import { hiddenFromScreenReaders } from '../accessibility';
 import { Icon, type IconName } from './Icon';
 import { Tappable } from './Tappable';
 
@@ -20,7 +19,7 @@ export function IconButton({ icon, size, color, label, onPress, hidden = false }
       onPress={onPress}
       disabled={hidden}
       style={[styles.button, hidden && styles.hidden]}
-      {...(hidden && hiddenFromScreenReaders)}
+      accessibilityElementsHidden={hidden}
     >
       <Icon name={icon} size={size} color={color} />
     </Tappable>

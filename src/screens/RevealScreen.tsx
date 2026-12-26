@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Animated, Modal, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { hiddenFromScreenReaders } from '../accessibility';
 import { Button } from '../components/Button';
 import { Confetti } from '../components/Confetti';
 import { Screen } from '../components/Screen';
@@ -26,7 +25,6 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
   const [pop] = useState(() => new Animated.Value(0));
   const contentWidth = useContentWidth();
   const [sharing, setSharing] = useState(false);
-  const closeShare = () => setSharing(false);
 
   useEffect(() => {
     if (!revealed) return;
@@ -44,7 +42,7 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
   // Kept in the layout until the reveal so nothing jumps when it appears.
   const untilRevealed = revealed
     ? undefined
-    : { ...hiddenFromScreenReaders, pointerEvents: 'none' as const, style: styles.hidden };
+    : { accessibilityElementsHidden: true, pointerEvents: 'none' as const, style: styles.hidden };
 
   return (
     <Screen
@@ -84,9 +82,9 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
       <View {...untilRevealed}>
         <Text style={styles.others}>Picked over {joinOptions(otherOptions(options, picked))}</Text>
       </View>
-      <Modal visible={sharing} animationType="fade" onRequestClose={closeShare}>
+      <Modal visible={sharing} animationType="fade">
         <SafeAreaProvider>
-          <SharePreview result={result} onClose={closeShare} />
+          <SharePreview result={result} onClose={() => setSharing(false)} />
         </SafeAreaProvider>
       </Modal>
     </Screen>

@@ -1,8 +1,7 @@
 import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
-import { hiddenFromScreenReaders } from '../accessibility';
 import { colors, wheelColors } from '../theme';
 
-// Drawn on a 1024-point grid. The app icons in assets/ show the same wheel and face.
+// Drawn on a 1024-point grid. The app icon in assets/ shows the same wheel and face.
 const CENTER = { cx: 512, cy: 497 };
 const SLICE = 'M512 497 407 243A275 275 0 0 1 617 243Z';
 const POINTER = 'M512 154 468 497H556Z';
@@ -38,7 +37,7 @@ function Face() {
 
 export function Wheel({ size }: { size: number }) {
   return (
-    <Svg width={size} height={size} viewBox="40 25 944 944" {...hiddenFromScreenReaders}>
+    <Svg width={size} height={size} viewBox="40 25 944 944" accessibilityElementsHidden>
       <G fill="none" stroke={wheelColors.clay}>
         <Path d={ORBITS} strokeWidth={11} />
         <Path d={RIPPLES} strokeWidth={10} />

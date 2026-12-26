@@ -49,7 +49,7 @@ export function OptionRow({ index, option, repeated, clearable, onChange, onClea
         />
       </View>
       {repeated && (
-        <Text style={styles.error} accessibilityLiveRegion="polite">
+        <Text style={styles.error}>
           You already added this one.
         </Text>
       )}
