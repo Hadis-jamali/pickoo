@@ -1,7 +1,6 @@
 import type { TextStyle, ViewStyle } from 'react-native';
 
 export const colors = {
-  background: '#FFFFFF',
   tint: '#E4EEE4',
   surface: '#F0F2F0',
   line: '#DDE4DE',

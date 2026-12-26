@@ -54,6 +54,10 @@ describe('ChoicesScreen', () => {
   });
 
   describe('recent decisions', () => {
+    const renderWithRecent = (options: string[]) => {
+      saveRecent([['Pizza', 'Sushi']]);
+      return renderOptions(options);
+    };
     const recentButton = () => screen.queryByRole('button', { name: 'Pizza or Sushi' });
 
     it('remembers a decision', async () => {
@@ -63,15 +67,13 @@ describe('ChoicesScreen', () => {
     });
 
     it('fills in a recent decision', async () => {
-      saveRecent([['Pizza', 'Sushi']]);
-      await renderOptions(['', '']);
+      await renderWithRecent(['', '']);
       await fireEvent.press(screen.getByRole('button', { name: 'Pizza or Sushi' }));
       expect(onChange).toHaveBeenCalledWith(['Pizza', 'Sushi']);
     });
 
     it('is only shown while every option is empty', async () => {
-      saveRecent([['Pizza', 'Sushi']]);
-      await renderOptions(['', '']);
+      await renderWithRecent(['', '']);
       expect(recentButton()).toBeOnTheScreen();
       await screen.unmount();
 
@@ -85,8 +87,7 @@ describe('ChoicesScreen', () => {
     });
 
     it('can be cleared', async () => {
-      saveRecent([['Pizza', 'Sushi']]);
-      await renderOptions(['', '']);
+      await renderWithRecent(['', '']);
       await fireEvent.press(screen.getByRole('button', { name: 'Clear recent' }));
       expect(recentButton()).toBeNull();
       expect(loadRecent()).toEqual([]);

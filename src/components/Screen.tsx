@@ -19,7 +19,7 @@ export function Screen({
   onBack,
   headerRight,
   centered = false,
-  backgroundColor = colors.background,
+  backgroundColor = colors.white,
 }: Props) {
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor }]}>
