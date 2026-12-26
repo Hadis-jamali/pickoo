@@ -6,19 +6,16 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "platforms": ["ios"],
     "ios": {
-      "supportsTablet": true,
+      "bundleIdentifier": "com.hadisjamali.pickoo",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "NSPhotoLibraryAddUsageDescription": "Pickoo saves the picture of your result when you choose Save Image."
       }
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E4EEE4",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
     }
   }
 }
