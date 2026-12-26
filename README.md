@@ -7,8 +7,9 @@ Can't decide? Add 2 to 6 options and Pickoo picks one. Then it asks: **are you s
 That gut check is what makes it special. A random pick is easy, but how you feel about it shows what you really wanted. *You knew it! 😄*
 
 Your last 3 decisions are saved on your phone, so you can pick again with one tap.
+ "Smaller than the 8 most-rated similar apps I compared"
 
-Small, offline and private: no account, no ads, no tracking. Built with React Native, Expo and TypeScript.
+Offline and private: no account, no ads, no tracking. Built with React Native, Expo and TypeScript.
 
 ## Run it
 
