@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { useReduceMotion } from './useReduceMotion';
 
 // Gaps between names, in ms. They grow so the shuffle slows down before it stops.
-const delays = [80, 80, 90, 100, 110, 130, 160, 200, 260];
+const delays = [80, 80, 80, 80, 90, 100, 110, 130, 150, 180, 220, 300, 400];
+
+export const SHUFFLE_DURATION = delays.reduce((total, delay) => total + delay, 0);
 
 export function useShuffle(options: string[], picked: string) {
   const [frame, setFrame] = useState(0);

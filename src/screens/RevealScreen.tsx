@@ -5,11 +5,12 @@ import { Button } from '../components/Button';
 import { Confetti } from '../components/Confetti';
 import { Screen } from '../components/Screen';
 import { ShareButton } from '../components/ShareButton';
+import { SpinningWheel } from '../components/SpinningWheel';
 import { joinOptions, knewIt, otherOptions, type Result } from '../decide';
 import { resultFontSize } from '../rules';
 import { colors, displayStyle, textStyle } from '../theme';
 import { useContentWidth } from '../useContentWidth';
-import { useShuffle } from '../useShuffle';
+import { SHUFFLE_DURATION, useShuffle } from '../useShuffle';
 import { SharePreview } from './SharePreview';
 
 type Props = {
@@ -62,21 +63,27 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
         </View>
       }
     >
+      <SpinningWheel spinning={reduceMotion === false} duration={SHUFFLE_DURATION} />
       <View {...untilRevealed}>
         <Text style={styles.verdict}>{verdict}</Text>
       </View>
       <View style={styles.nameArea}>
-        <Animated.Text
-          style={[
-            displayStyle(resultFontSize(name, contentWidth)),
-            styles.name,
-            { transform: [{ scale: nameScale }] },
-          ]}
-          // Already sized to fill the width; scaling it further would split words.
-          allowFontScaling={false}
-        >
-          {name}
-        </Animated.Text>
+        {options.map((option) => (
+          <Animated.Text
+            key={option}
+            style={[
+              displayStyle(resultFontSize(option, contentWidth)),
+              styles.name,
+              { transform: [{ scale: nameScale }] },
+              option !== name && styles.hidden,
+            ]}
+            accessibilityElementsHidden={option !== name}
+            // Already sized to fill the width; scaling it further would split words.
+            allowFontScaling={false}
+          >
+            {option}
+          </Animated.Text>
+        ))}
         {revealed && !reduceMotion && <Confetti />}
       </View>
       <View {...untilRevealed}>
@@ -93,8 +100,9 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
 
 const styles = StyleSheet.create({
   verdict: textStyle(21, '600', colors.green),
-  nameArea: { minHeight: 124, justifyContent: 'center' },
-  name: { transformOrigin: 'left center' },
+  // The names lie on top of each other, so the tallest one sets the height and nothing jumps.
+  nameArea: { minHeight: 124, flexDirection: 'row', alignItems: 'center' },
+  name: { width: '100%', marginRight: '-100%', transformOrigin: 'left center' },
   others: textStyle(18, '400', colors.muted),
   hidden: { opacity: 0 },
   // Pops out of the share icon.

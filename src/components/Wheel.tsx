@@ -35,7 +35,7 @@ function Face() {
   );
 }
 
-export function Wheel({ size }: { size: number }) {
+export function Wheel({ size }: { size: number | '100%' }) {
   return (
     <Svg width={size} height={size} viewBox="40 25 944 944" accessibilityElementsHidden>
       <G fill="none" stroke={wheelColors.clay}>

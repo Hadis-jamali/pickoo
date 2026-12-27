@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
+import { SHUFFLE_DURATION } from '../../useShuffle';
 import { RevealScreen } from '../RevealScreen';
 
 const result = { options: ['Pasta', 'Pizza', 'Sushi'], picked: 'Pizza' };
@@ -20,10 +21,14 @@ describe('RevealScreen', () => {
     setReduceMotion(false);
     await render(<RevealScreen {...props} />);
     expect(screen.getByText('Pasta')).toBeOnTheScreen();
+    expect(screen.queryByText('Pizza')).toBeNull();
+
+    await act(() => jest.advanceTimersByTime(SHUFFLE_DURATION - 1));
     expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
 
-    await act(() => jest.advanceTimersByTime(3000));
+    await act(() => jest.advanceTimersByTime(1));
     expect(screen.getByText('Pizza')).toBeOnTheScreen();
+    expect(screen.queryByText('Pasta')).toBeNull();
     expect(screen.getByRole('button', { name: 'Done' })).toBeOnTheScreen();
   });
 
