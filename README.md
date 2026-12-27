@@ -1,4 +1,4 @@
-<img width="2840" height="1188" alt="pickoo-screens" src="https://github.com/user-attachments/assets/e5e08b2e-d294-475c-85be-a846e92a3cd4" />
+<img width="2840" height="1188" alt="pickoo-screens" src="https://github.com/user-attachments/assets/16325a50-d0c5-46c1-817d-a48d1b16fbca" />
 
 # Pickoo
 
