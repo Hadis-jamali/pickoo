@@ -29,8 +29,8 @@ describe('OptionRow', () => {
 
   it('warns only when the option is repeated', async () => {
     const { rerender } = await render(<OptionRow {...props} />);
-    expect(screen.queryByText('You already added this one.')).toBeNull();
+    expect(screen.queryByText('Already added')).toBeNull();
     await rerender(<OptionRow {...props} repeated />);
-    expect(screen.getByText('You already added this one.')).toBeOnTheScreen();
+    expect(screen.getByText('Already added')).toBeOnTheScreen();
   });
 });
