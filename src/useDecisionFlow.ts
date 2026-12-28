@@ -1,5 +1,5 @@
 import { useReducer } from 'react';
-import { otherOptions, pickOne } from './decide';
+import { pickOne } from './decide';
 import { flowReducer, initialState } from './flow';
 
 // Randomness stays here so the reducer remains pure.
@@ -13,9 +13,7 @@ export function useDecisionFlow() {
     editOptions: (options: string[]) => dispatch({ type: 'edit', options }),
     decide: (options: string[]) => dispatch({ type: 'decide', options, picked: pickOne(options) }),
     showGutCheck: () => dispatch({ type: 'continue' }),
-    showAlternatives: () => {
-      if (state.step !== 'gutCheck') return;
-      dispatch({ type: 'disappointed', choice: pickOne(otherOptions(state.options, state.picked)) });
-    },
+    disappointed: () => dispatch({ type: 'disappointed' }),
+    choose: (choice: string) => dispatch({ type: 'wish', choice }),
   };
 }

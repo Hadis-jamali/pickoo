@@ -16,7 +16,7 @@ type AnswerProps = {
 function Answer({ label, icon, iconColor, backgroundColor, onPress }: AnswerProps) {
   return (
     <Tappable label={label} onPress={onPress} style={[styles.answer, { backgroundColor }]}>
-      <Icon name={icon} size={64} color={iconColor} />
+      <Icon name={icon} size={56} color={iconColor} />
       <Text style={styles.label} maxFontSizeMultiplier={MAX_DISPLAY_SCALE}>
         {label}
       </Text>
@@ -54,13 +54,13 @@ export function GutCheckScreen({ onGood, onDisappointed }: Props) {
 }
 
 const styles = StyleSheet.create({
-  answers: { flex: 1, justifyContent: 'flex-end', gap: 16 },
+  answers: { flex: 1, justifyContent: 'flex-end', gap: 12 },
   answer: {
     flexGrow: 1,
     minHeight: 150,
     maxHeight: 220,
     justifyContent: 'space-between',
-    padding: 22,
+    padding: 17,
     borderRadius: 28,
   },
   label: displayStyle(32),

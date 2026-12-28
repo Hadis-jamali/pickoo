@@ -9,17 +9,20 @@ export const SHUFFLE_DURATION = delays.reduce((total, delay) => total + delay, 0
 export function useShuffle(options: string[], picked: string) {
   const [frame, setFrame] = useState(0);
   const reduceMotion = useReduceMotion();
-  const revealed = reduceMotion === true || frame >= delays.length;
+  // Waits for the system setting, so nothing moves before it is known.
+  const shuffling = reduceMotion === false;
+  const revealed = reduceMotion !== undefined && (!shuffling || frame >= delays.length);
 
   useEffect(() => {
-    if (reduceMotion !== false) return;
+    if (!shuffling) return;
     let time = 0;
     const timers = delays.map((delay, index) => {
       time += delay;
       return setTimeout(() => setFrame(index + 1), time);
     });
     return () => timers.forEach(clearTimeout);
-  }, [reduceMotion]);
+  }, [shuffling]);
 
-  return { name: revealed ? picked : options[frame % options.length], revealed, reduceMotion };
+  const name = revealed ? picked : options[frame % options.length];
+  return { name, revealed, shuffling, reduceMotion };
 }

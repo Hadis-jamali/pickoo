@@ -1,14 +1,14 @@
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import { APP_NAME } from '../brand';
-import { joinOptions, knewIt, type Result } from '../decide';
+import { joinOptions, type Result } from '../decide';
 import { resultFontSize } from '../rules';
 import { colors, displayStyle, textStyle } from '../theme';
 import { Wheel } from './Wheel';
 
-const BUBBLE_WIDTH = 260;
-const BUBBLE_PADDING = 17;
-const MAX_PICK_SIZE = 43;
+const BUBBLE_WIDTH = 240;
+const BUBBLE_PADDING = 15;
+const MAX_PICK_SIZE = 30;
 
 function Bubble({ mine = false, children }: { mine?: boolean; children: ReactNode }) {
   return (
@@ -28,20 +28,13 @@ export function ShareCard({ ref, result }: { ref: Ref<HostInstance>; result: Res
   const { options, picked, rejected } = result;
   const firstPick = rejected ?? picked;
 
-  let reaction = "Yes! That's what I wanted.";
-  let reply = 'Told you. 😄';
-  if (knewIt(result)) {
-    reaction = `Hmm… I secretly wanted ${picked}.`;
-    reply = 'You knew it! 😄';
-  } else if (rejected !== undefined) {
-    reaction = 'Hmm… I was secretly disappointed.';
-    reply = `Okay, ${picked} then! 😄`;
-  }
+  const reaction = rejected ? `Hmm… I wanted ${picked}.` : "Okay, let's do it!";
+  const reply = rejected ? 'You knew it! 😄' : "What a ride! Now I'm dizzy. 😵‍💫";
 
   return (
     <View ref={ref} style={styles.card} collapsable={false}>
       <View style={styles.header}>
-        <Wheel size={70} />
+        <Wheel size={56} />
         <View>
           <Text style={styles.name} allowFontScaling={false}>
             {APP_NAME}
@@ -51,7 +44,7 @@ export function ShareCard({ ref, result }: { ref: Ref<HostInstance>; result: Res
           </Text>
         </View>
       </View>
-      <Bubble mine>{joinOptions(options, 'or')}?</Bubble>
+      <Bubble mine>{joinOptions(options)}?</Bubble>
       <Bubble>
         <Text style={displayStyle(pickSize(firstPick))}>{firstPick}</Text>
       </Bubble>
@@ -71,7 +64,7 @@ export function ShareCard({ ref, result }: { ref: Ref<HostInstance>; result: Res
 
 const styles = StyleSheet.create({
   card: {
-    minHeight: 450,
+    minHeight: 430,
     gap: 10,
     paddingHorizontal: 24,
     paddingTop: 18,
@@ -79,18 +72,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tint,
   },
   header: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 5 },
-  name: displayStyle(25),
+  name: displayStyle(21),
   small: textStyle(12, '400', colors.muted),
   bubble: {
     maxWidth: BUBBLE_WIDTH,
     paddingHorizontal: BUBBLE_PADDING,
-    paddingVertical: 12,
+    paddingVertical: 10,
     borderRadius: 19,
   },
   mine: { alignSelf: 'flex-end', borderBottomRightRadius: 4, backgroundColor: colors.green },
   theirs: { alignSelf: 'flex-start', borderBottomLeftRadius: 4, backgroundColor: colors.white },
-  mineText: textStyle(21, '500', colors.white),
-  theirsText: textStyle(21),
+  mineText: textStyle(17, '500', colors.white),
+  theirsText: textStyle(17),
   footer: { alignItems: 'center', gap: 2, marginTop: 'auto', paddingTop: 10 },
   invite: textStyle(13, '700', colors.darkGray),
 });

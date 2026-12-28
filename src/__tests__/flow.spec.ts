@@ -19,27 +19,41 @@ describe('flowReducer', () => {
     expect(flowReducer(state, { type: 'edit', options })).toEqual({ step: 'choices', options });
   });
 
-  it.each(['a', 'c'])('reveals the alternative "%s" after a disappointment', (choice) => {
-    expect(flowReducer(gutCheck, { type: 'disappointed', choice })).toEqual({
+  it('reveals the other one of two options after a disappointment', () => {
+    const state: FlowState = { step: 'gutCheck', options: ['a', 'b'], picked: 'b' };
+    expect(flowReducer(state, { type: 'disappointed' })).toEqual({
       step: 'finalReveal',
-      options,
-      picked: choice,
+      options: ['a', 'b'],
+      picked: 'a',
       rejected: 'b',
     });
   });
 
-  it.each(['b', 'not an option'])('refuses "%s" as an alternative', (choice) => {
-    expect(flowReducer(gutCheck, { type: 'disappointed', choice })).toBe(gutCheck);
+  it('asks for the wish when there are more options', () => {
+    const wish = flowReducer(gutCheck, { type: 'disappointed' });
+    expect(wish).toEqual({ step: 'wish', options, picked: 'b' });
+    expect(flowReducer(wish, { type: 'wish', choice: 'c' })).toEqual({
+      step: 'finalReveal',
+      options,
+      picked: 'c',
+      rejected: 'b',
+    });
   });
 
   it('ignores actions that belong to another step', () => {
     expect(flowReducer(gutCheck, { type: 'edit', options: [] })).toBe(gutCheck);
+    expect(flowReducer(gutCheck, { type: 'wish', choice: 'a' })).toBe(gutCheck);
     expect(flowReducer(gutCheck, { type: 'continue' })).toBe(gutCheck);
     expect(flowReducer(gutCheck, { type: 'decide', options, picked: 'a' })).toBe(gutCheck);
-    expect(flowReducer(initialState, { type: 'disappointed', choice: 'a' })).toBe(initialState);
+    expect(flowReducer(initialState, { type: 'disappointed' })).toBe(initialState);
   });
 
-  it('can return home', () => {
-    expect(flowReducer(gutCheck, { type: 'home' })).toEqual(initialState);
+  it('remembers at home whether a decision was made', () => {
+    const decided = flowReducer(gutCheck, { type: 'home' });
+    expect(decided).toEqual({ step: 'home', decided: true });
+    expect(flowReducer(decided, { type: 'home' })).toBe(decided);
+
+    const choices = flowReducer(decided, { type: 'start' });
+    expect(flowReducer(choices, { type: 'home' })).toEqual({ step: 'home', decided: false });
   });
 });

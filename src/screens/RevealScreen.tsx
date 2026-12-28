@@ -6,7 +6,7 @@ import { Confetti } from '../components/Confetti';
 import { Screen } from '../components/Screen';
 import { ShareButton } from '../components/ShareButton';
 import { SpinningWheel } from '../components/SpinningWheel';
-import { joinOptions, knewIt, otherOptions, type Result } from '../decide';
+import type { Result } from '../decide';
 import { resultFontSize } from '../rules';
 import { colors, displayStyle, textStyle } from '../theme';
 import { useContentWidth } from '../useContentWidth';
@@ -20,16 +20,16 @@ type Props = {
 };
 
 export function RevealScreen({ result, onDone, onUnsure }: Props) {
-  const { options, picked } = result;
-  const verdict = knewIt(result) ? 'You knew it!' : "It's settled.";
-  const { name, revealed, reduceMotion } = useShuffle(options, picked);
+  const { options, picked, rejected } = result;
+  const verdict = rejected && 'You knew it!';
+  const { name, revealed, shuffling, reduceMotion } = useShuffle(options, picked);
   const [pop] = useState(() => new Animated.Value(0));
   const contentWidth = useContentWidth();
   const [sharing, setSharing] = useState(false);
 
   useEffect(() => {
     if (!revealed) return;
-    AccessibilityInfo.announceForAccessibility(`${picked}. ${verdict}`);
+    AccessibilityInfo.announceForAccessibility(verdict ? `${picked}. ${verdict}` : picked);
     if (reduceMotion) {
       pop.setValue(1);
       return;
@@ -59,14 +59,16 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
       footer={
         <View {...untilRevealed}>
           <Button label={onUnsure ? "Okay, let's do it" : 'Done'} onPress={onDone} />
-          {onUnsure && <Button label="Hmm, not sure" variant="plain" onPress={onUnsure} />}
+          {onUnsure && <Button label="Am I happy with the result?" variant="plain" onPress={onUnsure} />}
         </View>
       }
     >
-      <SpinningWheel spinning={reduceMotion === false} duration={SHUFFLE_DURATION} />
-      <View {...untilRevealed}>
-        <Text style={styles.verdict}>{verdict}</Text>
-      </View>
+      <SpinningWheel spinning={shuffling} duration={SHUFFLE_DURATION} />
+      {verdict && (
+        <View {...untilRevealed}>
+          <Text style={styles.verdict}>{verdict}</Text>
+        </View>
+      )}
       <View style={styles.nameArea}>
         {options.map((option) => (
           <Animated.Text
@@ -75,6 +77,7 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
               displayStyle(resultFontSize(option, contentWidth)),
               styles.name,
               { transform: [{ scale: nameScale }] },
+              !revealed && styles.shuffling,
               option !== name && styles.hidden,
             ]}
             accessibilityElementsHidden={option !== name}
@@ -85,9 +88,6 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
           </Animated.Text>
         ))}
         {revealed && !reduceMotion && <Confetti />}
-      </View>
-      <View {...untilRevealed}>
-        <Text style={styles.others}>Picked over {joinOptions(otherOptions(options, picked))}</Text>
       </View>
       <Modal visible={sharing} animationType="fade">
         <SafeAreaProvider>
@@ -103,7 +103,8 @@ const styles = StyleSheet.create({
   // The names lie on top of each other, so the tallest one sets the height and nothing jumps.
   nameArea: { minHeight: 124, flexDirection: 'row', alignItems: 'center' },
   name: { width: '100%', marginRight: '-100%', transformOrigin: 'left center' },
-  others: textStyle(18, '400', colors.muted),
+  // Gray until the reveal, so a passing name doesn't look like the result.
+  shuffling: { color: colors.muted },
   hidden: { opacity: 0 },
   // Pops out of the share icon.
   share: { transformOrigin: 'right center' },

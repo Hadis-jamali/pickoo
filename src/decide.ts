@@ -30,9 +30,9 @@ export function otherOptions(options: string[], picked: string): string[] {
   return options.filter((option) => option !== picked);
 }
 
-export function joinOptions(options: string[], word: 'and' | 'or' = 'and'): string {
+export function joinOptions(options: string[]): string {
   if (options.length < 2) return options.join('');
-  return `${options.slice(0, -1).join(', ')} ${word} ${options[options.length - 1]}`;
+  return `${options.slice(0, -1).join(', ')} or ${options[options.length - 1]}`;
 }
 
 export type Result = {
@@ -41,8 +41,3 @@ export type Result = {
   // The first pick, when the user was disappointed with it.
   rejected?: string;
 };
-
-// With two options, being disappointed with one means wanting the other.
-export function knewIt({ options, rejected }: Result): boolean {
-  return rejected !== undefined && options.length === 2;
-}

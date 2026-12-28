@@ -28,13 +28,9 @@ describe('otherOptions', () => {
 describe('joinOptions', () => {
   it.each([
     [['Pasta'], 'Pasta'],
-    [['Pasta', 'Sushi'], 'Pasta and Sushi'],
-    [['Pasta', 'Sushi', 'Tacos'], 'Pasta, Sushi and Tacos'],
+    [['Pasta', 'Sushi'], 'Pasta or Sushi'],
+    [['Pasta', 'Sushi', 'Tacos'], 'Pasta, Sushi or Tacos'],
   ])('joins %j into a readable list', (options, expected) => {
     expect(joinOptions(options)).toBe(expected);
-  });
-
-  it('can join with "or"', () => {
-    expect(joinOptions(['Pasta', 'Sushi', 'Tacos'], 'or')).toBe('Pasta, Sushi or Tacos');
   });
 });

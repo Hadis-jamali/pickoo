@@ -1,13 +1,12 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { APP_NAME } from '../brand';
+import { Linking, StyleSheet, Text, View } from 'react-native';
+import { APP_NAME, PRIVACY_URL } from '../brand';
 import { Button } from '../components/Button';
+import { FittedWheel } from '../components/FittedWheel';
 import { Screen } from '../components/Screen';
-import { Wheel } from '../components/Wheel';
-import { bubbleTail, colors, displayStyle, MAX_DISPLAY_SCALE, textStyle } from '../theme';
-import { useContentWidth } from '../useContentWidth';
+import { Tappable } from '../components/Tappable';
+import { bubbleTail, colors, displayStyle, MAX_CONTROL_SCALE, MAX_DISPLAY_SCALE, textStyle } from '../theme';
 
-// Room for everything except the wheel, so the whole screen fits on small phones.
-const OTHER_CONTENT_HEIGHT = 440;
+const WHEEL_SIZE = 315;
 const TAIL_SIZE = 24;
 
 function SpeechBubble({ children }: { children: string }) {
@@ -21,30 +20,36 @@ function SpeechBubble({ children }: { children: string }) {
   );
 }
 
-export function HomeScreen({ onStart }: { onStart: () => void }) {
-  const { height } = useWindowDimensions();
-  const wheelSize = Math.min(useContentWidth(), height - OTHER_CONTENT_HEIGHT);
+type Props = { decided: boolean; onStart: () => void };
 
+export function HomeScreen({ decided, onStart }: Props) {
   return (
     <Screen
       centered
       backgroundColor={colors.tint}
-      footer={<Button label="Pick for me" onPress={onStart} />}
+      footer={
+        <>
+          <Button label="Pick for me" onPress={onStart} />
+          <Tappable
+            label="Privacy policy"
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(PRIVACY_URL)}
+            style={styles.privacy}
+          >
+            <Text style={styles.privacyLabel} maxFontSizeMultiplier={MAX_CONTROL_SCALE}>
+              Privacy
+            </Text>
+          </Tappable>
+        </>
+      }
     >
-      <SpeechBubble>{"Can't decide?\nLeave it to me."}</SpeechBubble>
-      <View style={styles.wheel}>
-        <Wheel size={wheelSize} />
-      </View>
-      <View style={styles.intro}>
-        <Text
-          style={styles.logo}
-          accessibilityRole="header"
-          maxFontSizeMultiplier={MAX_DISPLAY_SCALE}
-        >
-          {APP_NAME}
-        </Text>
-        <Text style={styles.tagline}>Make the tiny choice.</Text>
-      </View>
+      <SpeechBubble>
+        {decided ? "What a ride!\nNow I'm dizzy." : "Can't decide?\nLeave it to me."}
+      </SpeechBubble>
+      <FittedWheel maxSize={WHEEL_SIZE} />
+      <Text style={styles.logo} accessibilityRole="header" maxFontSizeMultiplier={MAX_DISPLAY_SCALE}>
+        {APP_NAME}
+      </Text>
     </Screen>
   );
 }
@@ -53,8 +58,7 @@ const styles = StyleSheet.create({
   bubble: { paddingVertical: 20, borderRadius: 30, backgroundColor: colors.white },
   tail: { ...bubbleTail(TAIL_SIZE), bottom: -TAIL_SIZE / 3, alignSelf: 'center' },
   speech: { ...displayStyle(30), textAlign: 'center' },
-  wheel: { alignSelf: 'center' },
-  intro: { alignItems: 'center', gap: 6 },
-  logo: displayStyle(60),
-  tagline: textStyle(19, '400', colors.muted),
+  logo: { ...displayStyle(60), textAlign: 'center' },
+  privacy: { minHeight: 44, paddingHorizontal: 20, alignSelf: 'center', justifyContent: 'center' },
+  privacyLabel: textStyle(15, '600', colors.muted),
 });

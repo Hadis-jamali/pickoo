@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
+import { colors } from '../../theme';
 import { SHUFFLE_DURATION } from '../../useShuffle';
 import { RevealScreen } from '../RevealScreen';
 
@@ -16,18 +17,21 @@ describe('RevealScreen', () => {
     jest.restoreAllMocks();
   });
 
-  it('shuffles through the options before it reveals the pick', async () => {
+  it.each([
+    ['the pick', result],
+    ["the user's own choice", { ...result, rejected: 'Sushi' }],
+  ])('shuffles through the options before it reveals %s', async (_, shown) => {
     jest.useFakeTimers();
     setReduceMotion(false);
-    await render(<RevealScreen {...props} />);
-    expect(screen.getByText('Pasta')).toBeOnTheScreen();
+    await render(<RevealScreen {...props} result={shown} />);
+    expect(screen.getByText('Pasta')).toHaveStyle({ color: colors.muted });
     expect(screen.queryByText('Pizza')).toBeNull();
 
     await act(() => jest.advanceTimersByTime(SHUFFLE_DURATION - 1));
     expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
 
     await act(() => jest.advanceTimersByTime(1));
-    expect(screen.getByText('Pizza')).toBeOnTheScreen();
+    expect(screen.getByText('Pizza')).toHaveStyle({ color: colors.ink });
     expect(screen.queryByText('Pasta')).toBeNull();
     expect(screen.getByRole('button', { name: 'Done' })).toBeOnTheScreen();
   });
@@ -36,15 +40,15 @@ describe('RevealScreen', () => {
     setReduceMotion(true);
     await render(<RevealScreen {...props} />);
     expect(await screen.findByText('Pizza')).toBeOnTheScreen();
-    expect(screen.getByText('Picked over Pasta and Sushi')).toBeOnTheScreen();
+    expect(screen.queryByText('You knew it!')).toBeNull();
   });
 
   it('offers the gut check only when there is one', async () => {
     setReduceMotion(true);
     const { rerender } = await render(<RevealScreen {...props} onUnsure={jest.fn()} />);
-    expect(await screen.findByRole('button', { name: 'Hmm, not sure' })).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Am I happy with the result?' })).toBeOnTheScreen();
     await rerender(<RevealScreen {...props} result={disappointed} />);
-    expect(screen.queryByRole('button', { name: 'Hmm, not sure' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Am I happy with the result?' })).toBeNull();
     expect(screen.getByText('You knew it!')).toBeOnTheScreen();
   });
 

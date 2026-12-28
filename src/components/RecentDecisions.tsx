@@ -28,7 +28,7 @@ export function RecentDecisions({ decisions, onSelect, onClear }: Props) {
         </Tappable>
       </View>
       {decisions.map((options) => {
-        const label = joinOptions(options, 'or');
+        const label = joinOptions(options);
         return (
           <Tappable
             key={label}
