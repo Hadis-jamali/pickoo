@@ -1,4 +1,5 @@
-<img width="2840" height="1188" alt="pickoo-screens" src="https://github.com/user-attachments/assets/16325a50-d0c5-46c1-817d-a48d1b16fbca" />
+<img width="2840" height="1188" alt="pickoo-readme" src="https://github.com/user-attachments/assets/fa4acc1e-cdb7-408f-ac35-868921c1d621" />
+
 
 # Pickoo
 
@@ -10,14 +11,32 @@ That gut check is what makes it special. A random pick is easy, but how you feel
 
 Your last 3 decisions are saved on your phone, so you can pick again with one tap.
 
-Offline and private: no account, no ads, no tracking. Built with React Native, Expo and TypeScript.
+Offline and private: no account, no ads, no tracking, very simple to use!
 
-## Good to know
+## About this project
 
-- **Simple flow:** one typed reducer controls every step, so extra taps can't break it.
-- **Light:** no navigation, animation or storage packages, and the wheel and icons are drawn in code.
+I built Pickoo to take one small idea all the way from a first step to the App Store.
+
+I care about how an app feels, not only how it works. I compared different designs before building them, kept one clear action on each screen. I also checked the layout on small and large iPhones and with larger text.
+
+### Built with
+
+- **React Native, Expo and TypeScript** for the app
+- **react-native-svg** for the wheel and icons, all drawn in code
+- **react-native-view-shot** and **expo-sharing** to turn an answer into a picture you can send to a friend
+- **react-native-safe-area-context** to fit every iPhone screen
+- **Jest** and **React Native Testing Library** for tests, with **ESLint** for clean code
+
+### Choices I made
+
+- **Simple logic:** one typed reducer controls every step, so extra taps can't break the flow.
+- **Few packages:** navigation, animation and storage use what React and React Native already offer.
 - **Accessible:** supports VoiceOver, larger text and Reduce Motion.
-- **Tested:** the logic, every screen and the full path through the app.
+- **Private:** no account, ads or tracking. Decisions stay on the phone.
+
+### On the way to the App Store
+
+I made a [help page](https://hadis-jamali.github.io/pickoo-help/) and a [privacy policy](https://hadis-jamali.github.io/pickoo-help/privacy.html), hosted with GitHub Pages, and a separate support email. in the end TestFlight and Apple's review.
 
 ## Run it
 
