@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "platforms": ["ios"],
+    "platforms": [
+      "ios"
+    ],
     "ios": {
       "bundleIdentifier": "com.hadisjamali.pickoo",
       "supportsTablet": false,
@@ -15,6 +17,11 @@
       },
       "infoPlist": {
         "NSPhotoLibraryAddUsageDescription": "Pickoo saves the picture of your result when you choose Save Image."
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f1ed7487-22e9-43cc-bf71-30d56ac6da66"
       }
     }
   }
