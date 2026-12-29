@@ -5,6 +5,9 @@ import { colors, displayStyle } from '../theme';
 const ROW_HEIGHT = 60;
 // Not divisible by any number of options, so the names never start on the pick.
 const STEPS = 13;
+// Where a name appears, passes the middle and is gone, in rows from the middle.
+// It is gone before it reaches the wheel or the edge of a small screen.
+const STOPS = [-1.4, -1, 0, 1, 1.4];
 
 type Props = { options: string[]; picked: string; turn: Animated.Value; width: number };
 
@@ -20,10 +23,9 @@ export function RollingNames({ options, picked, turn, width }: Props) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden>
       {rows.map((name, row) => {
-        // From two rows below the middle to two rows above it.
         const whilePassing = (outputRange: number[]) =>
           turn.interpolate({
-            inputRange: [-2, -1, 0, 1, 2].map((offset) => (row + offset) / STEPS),
+            inputRange: STOPS.map((stop) => (row + stop) / STEPS),
             outputRange,
             extrapolate: 'clamp',
           });
@@ -36,7 +38,7 @@ export function RollingNames({ options, picked, turn, width }: Props) {
               {
                 opacity: whilePassing([0, 0.4, 1, 0.4, 0]),
                 transform: [
-                  { translateY: whilePassing([2, 1, 0, -1, -2].map((offset) => offset * ROW_HEIGHT)) },
+                  { translateY: whilePassing(STOPS.map((stop) => -stop * ROW_HEIGHT)) },
                   { scale: whilePassing([0.7, 0.7, 1, 0.7, 0.7]) },
                 ],
               },
