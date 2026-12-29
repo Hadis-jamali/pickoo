@@ -1,4 +1,5 @@
-<img width="2840" height="1188" alt="pickoo-readme" src="https://github.com/user-attachments/assets/fa4acc1e-cdb7-408f-ac35-868921c1d621" />
+<img width="3444" height="1434" alt="pickoo-readme" src="https://github.com/user-attachments/assets/1aea5da6-2106-4e0c-9d76-bb7777182e29" />
+
 
 
 # Pickoo
@@ -34,9 +35,9 @@ I care about how an app feels, not only how it works. I compared different desig
 - **Accessible:** supports VoiceOver, larger text and Reduce Motion.
 - **Private:** no account, ads or tracking. Decisions stay on the phone.
 
-### On the way to the App Store
+### App Store
 
-I made a [help page](https://hadis-jamali.github.io/pickoo-help/) and a [privacy policy](https://hadis-jamali.github.io/pickoo-help/privacy.html), hosted with GitHub Pages, and a separate support email. in the end TestFlight and Apple's review.
+I made a [help page](https://hadis-jamali.github.io/pickoo-help/) and a [privacy policy](https://hadis-jamali.github.io/pickoo-help/privacy.html), hosted with GitHub Pages, and a separate support email. I tested the app on a real iPhone with TestFlight before sending it to Apple for review.
 
 ## Run it
 
