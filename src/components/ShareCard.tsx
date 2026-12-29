@@ -28,13 +28,15 @@ export function ShareCard({ ref, result }: { ref: Ref<HostInstance>; result: Res
   const { options, picked, rejected } = result;
   const firstPick = rejected ?? picked;
 
-  const reaction = rejected ? `Hmm… I wanted ${picked}.` : "Okay, let's do it!";
-  const reply = rejected ? 'You knew it! 😄' : "What a ride! Now I'm dizzy. 😵‍💫";
+  const reactions = rejected ? ['I changed my mind.', picked] : ["Let's do it!"];
+  const reply = rejected ? 'You knew it! 😄' : "What a ride! Now I'm dizzy. 😄";
 
   return (
     <View ref={ref} style={styles.card} collapsable={false}>
       <View style={styles.header}>
-        <Wheel size={56} />
+        <View style={styles.wheel}>
+          <Wheel />
+        </View>
         <View>
           <Text style={styles.name} allowFontScaling={false}>
             {APP_NAME}
@@ -48,7 +50,11 @@ export function ShareCard({ ref, result }: { ref: Ref<HostInstance>; result: Res
       <Bubble>
         <Text style={displayStyle(pickSize(firstPick))}>{firstPick}</Text>
       </Bubble>
-      <Bubble mine>{reaction}</Bubble>
+      {reactions.map((reaction) => (
+        <Bubble key={reaction} mine>
+          {reaction}
+        </Bubble>
+      ))}
       <Bubble>{reply}</Bubble>
       <View style={styles.footer}>
         <Text style={styles.invite} allowFontScaling={false}>
@@ -63,6 +69,7 @@ export function ShareCard({ ref, result }: { ref: Ref<HostInstance>; result: Res
 }
 
 const styles = StyleSheet.create({
+  wheel: { width: 56, height: 56 },
   card: {
     minHeight: 430,
     gap: 10,

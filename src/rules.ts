@@ -5,6 +5,7 @@ export const MAX_OPTION_LENGTH = 24;
 const MIN_RESULT_FONT_SIZE = 22;
 const MAX_RESULT_FONT_SIZE = 112;
 const MAX_RESULT_LINES = 3;
+const MAX_ROLLING_FONT_SIZE = 48;
 
 // Approximate width of a heavy letter, as a share of the font size.
 const letterWidth = (letter: string) => {
@@ -15,12 +16,21 @@ const letterWidth = (letter: string) => {
 const textWidth = (text: string) =>
   [...text].reduce((width, letter) => width + letterWidth(letter), 0);
 
+const fontSizeWithin = (size: number, max: number) =>
+  Math.max(MIN_RESULT_FONT_SIZE, Math.min(max, Math.floor(size)));
+
 // Prefer keeping words on one line, but allow long words to wrap rather than becoming unreadable.
 // Several words shrink together so the result takes about MAX_RESULT_LINES lines.
 export function resultFontSize(text: string, availableWidth: number): number {
   const longestWord = Math.max(...text.split(/\s+/).map(textWidth));
-  const size = Math.floor(
-    Math.min(availableWidth / longestWord, (availableWidth * MAX_RESULT_LINES) / textWidth(text)),
+  const size = Math.min(
+    availableWidth / longestWord,
+    (availableWidth * MAX_RESULT_LINES) / textWidth(text),
   );
-  return Math.max(MIN_RESULT_FONT_SIZE, Math.min(MAX_RESULT_FONT_SIZE, size));
+  return fontSizeWithin(size, MAX_RESULT_FONT_SIZE);
+}
+
+// Fits the name on one line, never larger than the result it turns into.
+export function rollingFontSize(text: string, availableWidth: number): number {
+  return fontSizeWithin(availableWidth / textWidth(text), MAX_ROLLING_FONT_SIZE);
 }

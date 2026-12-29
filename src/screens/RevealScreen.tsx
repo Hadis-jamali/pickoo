@@ -3,15 +3,18 @@ import { AccessibilityInfo, Animated, Modal, StyleSheet, Text, View } from 'reac
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import { Confetti } from '../components/Confetti';
+import { FittedWheel } from '../components/FittedWheel';
+import { RollingNames } from '../components/RollingNames';
 import { Screen } from '../components/Screen';
 import { ShareButton } from '../components/ShareButton';
-import { SpinningWheel } from '../components/SpinningWheel';
 import type { Result } from '../decide';
-import { resultFontSize } from '../rules';
+import { resultFontSize, rollingFontSize } from '../rules';
 import { colors, displayStyle, textStyle } from '../theme';
 import { useContentWidth } from '../useContentWidth';
-import { SHUFFLE_DURATION, useShuffle } from '../useShuffle';
+import { useShuffle } from '../useShuffle';
 import { SharePreview } from './SharePreview';
+
+const WHEEL_SIZE = 240;
 
 type Props = {
   result: Result;
@@ -22,7 +25,7 @@ type Props = {
 export function RevealScreen({ result, onDone, onUnsure }: Props) {
   const { options, picked, rejected } = result;
   const verdict = rejected && 'You knew it!';
-  const { name, revealed, shuffling, reduceMotion } = useShuffle(options, picked);
+  const { turn, shuffling, revealed, reduceMotion } = useShuffle();
   const [pop] = useState(() => new Animated.Value(0));
   const contentWidth = useContentWidth();
   const [sharing, setSharing] = useState(false);
@@ -34,12 +37,17 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
       pop.setValue(1);
       return;
     }
-    const animation = Animated.spring(pop, { toValue: 1, friction: 4, useNativeDriver: true });
+    const animation = Animated.spring(pop, { toValue: 1, friction: 6, useNativeDriver: true });
     animation.start();
     return () => animation.stop();
   }, [revealed, reduceMotion, picked, pop, verdict]);
 
-  const nameScale = revealed ? pop.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) : 1;
+  const fontSize = resultFontSize(picked, contentWidth);
+  // Grows from the size it had while rolling.
+  const nameScale = pop.interpolate({
+    inputRange: [0, 1],
+    outputRange: [rollingFontSize(picked, contentWidth) / fontSize, 1],
+  });
   // Kept in the layout until the reveal so nothing jumps when it appears.
   const untilRevealed = revealed
     ? undefined
@@ -58,35 +66,34 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
       }
       footer={
         <View {...untilRevealed}>
-          <Button label={onUnsure ? "Okay, let's do it" : 'Done'} onPress={onDone} />
+          <Button label={onUnsure ? "Let's do it!" : 'Done'} onPress={onDone} />
           {onUnsure && <Button label="Am I happy with the result?" variant="plain" onPress={onUnsure} />}
         </View>
       }
     >
-      <SpinningWheel spinning={shuffling} duration={SHUFFLE_DURATION} />
+      <FittedWheel maxSize={WHEEL_SIZE} turn={turn} />
       {verdict && (
         <View {...untilRevealed}>
           <Text style={styles.verdict}>{verdict}</Text>
         </View>
       )}
       <View style={styles.nameArea}>
-        {options.map((option) => (
-          <Animated.Text
-            key={option}
-            style={[
-              displayStyle(resultFontSize(option, contentWidth)),
-              styles.name,
-              { transform: [{ scale: nameScale }] },
-              !revealed && styles.shuffling,
-              option !== name && styles.hidden,
-            ]}
-            accessibilityElementsHidden={option !== name}
-            // Already sized to fill the width; scaling it further would split words.
-            allowFontScaling={false}
-          >
-            {option}
-          </Animated.Text>
-        ))}
+        {shuffling && (
+          <RollingNames options={options} picked={picked} turn={turn} width={contentWidth} />
+        )}
+        <Animated.Text
+          accessibilityElementsHidden={!revealed}
+          style={[
+            displayStyle(fontSize),
+            styles.name,
+            { transform: [{ scale: nameScale }] },
+            !revealed && styles.hidden,
+          ]}
+          // Already sized to fill the width; scaling it further would split words.
+          allowFontScaling={false}
+        >
+          {picked}
+        </Animated.Text>
         {revealed && !reduceMotion && <Confetti />}
       </View>
       <Modal visible={sharing} animationType="fade">
@@ -99,12 +106,10 @@ export function RevealScreen({ result, onDone, onUnsure }: Props) {
 }
 
 const styles = StyleSheet.create({
-  verdict: textStyle(21, '600', colors.green),
-  // The names lie on top of each other, so the tallest one sets the height and nothing jumps.
-  nameArea: { minHeight: 124, flexDirection: 'row', alignItems: 'center' },
-  name: { width: '100%', marginRight: '-100%', transformOrigin: 'left center' },
-  // Gray until the reveal, so a passing name doesn't look like the result.
-  shuffling: { color: colors.muted },
+  verdict: { ...textStyle(21, '600', colors.green), textAlign: 'center' },
+  // Room for three rolling names.
+  nameArea: { minHeight: 160, justifyContent: 'center' },
+  name: { textAlign: 'center' },
   hidden: { opacity: 0 },
   // Pops out of the share icon.
   share: { transformOrigin: 'right center' },

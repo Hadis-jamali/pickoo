@@ -20,11 +20,12 @@ describe('RevealScreen', () => {
   it.each([
     ['the pick', result],
     ["the user's own choice", { ...result, rejected: 'Sushi' }],
-  ])('shuffles through the options before it reveals %s', async (_, shown) => {
+  ])('rolls through the options before it reveals %s', async (_, shown) => {
     jest.useFakeTimers();
     setReduceMotion(false);
     await render(<RevealScreen {...props} result={shown} />);
-    expect(screen.getByText('Pasta')).toHaveStyle({ color: colors.muted });
+    const [rolling] = screen.getAllByText('Pasta', { includeHiddenElements: true });
+    expect(rolling).toHaveStyle({ color: colors.muted });
     expect(screen.queryByText('Pizza')).toBeNull();
 
     await act(() => jest.advanceTimersByTime(SHUFFLE_DURATION - 1));
@@ -32,7 +33,7 @@ describe('RevealScreen', () => {
 
     await act(() => jest.advanceTimersByTime(1));
     expect(screen.getByText('Pizza')).toHaveStyle({ color: colors.ink });
-    expect(screen.queryByText('Pasta')).toBeNull();
+    expect(screen.queryByText('Pasta', { includeHiddenElements: true })).toBeNull();
     expect(screen.getByRole('button', { name: 'Done' })).toBeOnTheScreen();
   });
 

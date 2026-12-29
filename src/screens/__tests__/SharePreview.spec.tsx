@@ -49,11 +49,11 @@ describe('SharePreview', () => {
   });
 
   it.each([
-    ['a good pick', result, ["Okay, let's do it!", "What a ride! Now I'm dizzy. 😵‍💫"]],
+    ['a good pick', result, ["Let's do it!", "What a ride! Now I'm dizzy. 😄"]],
     [
       'a disappointing pick',
       { ...result, rejected: 'Pizza' },
-      ['Hmm… I wanted Sushi.', 'You knew it! 😄'],
+      ['I changed my mind.', 'Sushi', 'You knew it! 😄'],
     ],
   ])('tells the story of %s', async (_, story, lines) => {
     await render(<SharePreview {...props} result={story} />);
