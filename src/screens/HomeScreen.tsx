@@ -2,9 +2,9 @@ import { Linking, StyleSheet, Text, View } from 'react-native';
 import { APP_NAME, PRIVACY_URL } from '../brand';
 import { Button } from '../components/Button';
 import { FittedWheel } from '../components/FittedWheel';
+import { IconButton } from '../components/IconButton';
 import { Screen } from '../components/Screen';
-import { Tappable } from '../components/Tappable';
-import { bubbleTail, colors, displayStyle, MAX_CONTROL_SCALE, MAX_DISPLAY_SCALE, textStyle } from '../theme';
+import { bubbleTail, colors, displayStyle, MAX_DISPLAY_SCALE } from '../theme';
 
 const WHEEL_SIZE = 315;
 const TAIL_SIZE = 24;
@@ -27,20 +27,19 @@ export function HomeScreen({ decided, onStart }: Props) {
     <Screen
       centered
       backgroundColor={colors.tint}
+      headerRight={
+        <IconButton
+          icon="info"
+          size={26}
+          color={colors.muted}
+          label="Privacy policy"
+          onPress={() => Linking.openURL(PRIVACY_URL)}
+        />
+      }
       footer={
-        <>
+        <View style={styles.start}>
           <Button label="Pick for me" onPress={onStart} />
-          <Tappable
-            label="Privacy policy"
-            accessibilityRole="link"
-            onPress={() => Linking.openURL(PRIVACY_URL)}
-            style={styles.privacy}
-          >
-            <Text style={styles.privacyLabel} maxFontSizeMultiplier={MAX_CONTROL_SCALE}>
-              Privacy
-            </Text>
-          </Tappable>
-        </>
+        </View>
       }
     >
       <SpeechBubble>
@@ -58,7 +57,7 @@ const styles = StyleSheet.create({
   bubble: { paddingVertical: 20, borderRadius: 30, backgroundColor: colors.white },
   tail: { ...bubbleTail(TAIL_SIZE), bottom: -TAIL_SIZE / 3, alignSelf: 'center' },
   speech: { ...displayStyle(30), textAlign: 'center' },
-  logo: { ...displayStyle(60), textAlign: 'center' },
-  privacy: { minHeight: 44, paddingHorizontal: 20, alignSelf: 'center', justifyContent: 'center' },
-  privacyLabel: textStyle(15, '600', colors.muted),
+  // The margin keeps the wheel a little above the middle.
+  logo: { ...displayStyle(60), textAlign: 'center', marginBottom: 26 },
+  start: { paddingBottom: 24 },
 });

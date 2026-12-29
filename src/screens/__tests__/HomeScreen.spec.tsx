@@ -22,7 +22,7 @@ describe('HomeScreen', () => {
   it('opens the privacy policy', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await render(<HomeScreen decided={false} onStart={jest.fn()} />);
-    await fireEvent.press(screen.getByRole('link', { name: 'Privacy policy' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Privacy policy' }));
     expect(openURL).toHaveBeenCalledWith(PRIVACY_URL);
   });
 });
